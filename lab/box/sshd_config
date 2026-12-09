@@ -1,0 +1,25 @@
+# Lab-Box: nur Schlüssel-Login, nur lokale Weiterleitungen (für -L und ssh -J zu Lab-Zielen)
+Port 22
+HostKey /srv/ssh/hostkeys/ssh_host_ed25519_key
+AuthorizedKeysFile /srv/ssh/authorized_keys
+AllowUsers root
+PermitRootLogin prohibit-password
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+UsePAM no
+AuthenticationMethods publickey
+MaxAuthTries 3
+LoginGraceTime 30
+AllowTcpForwarding local
+AllowAgentForwarding no
+AllowStreamLocalForwarding no
+GatewayPorts no
+X11Forwarding no
+PermitTunnel no
+PermitUserEnvironment no
+ClientAliveInterval 60
+ClientAliveCountMax 3
+PrintMotd no
+Subsystem sftp internal-sftp

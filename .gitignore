@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+
+# Secrets: live only in ~/.config/homelab on the Pis, never in the repo
+.env
+*.env
+!.env.example
+*.key
+*.pem
+id_*
+!id_*.pub
+authorized_keys.local
+services/pi-base/authorized_keys.local
+
+# Generated state, databases, backups, logs
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.log
+*.bak
+*.bak-*
+backup-staging/
+security/radar/inventory.json
+security/radar/inventory.tmp
+services/pi-base/kuma/
+services/pi-base/adguard/
+.pytest_cache/

@@ -1,0 +1,78 @@
+# Übungs-Lab auf pi-base – nur für den Besitzer, nur über Tailscale. Fertige, öffentliche Trainings-Images.
+# Start/Stopp: Admin-Bot /lab oder python3 ~/homelab/lab/labctl.py start|stop (Auto-Stopp nach 3 h, cron).
+# Compose immer über ~/homelab/lab/dc.sh (lädt ~/.config/homelab/lab.env mit dem DVWA-DB-Passwort).
+#
+# Netze:  lab  internal: true  -> kein Internet, kein LAN, keine veröffentlichten Ports (alle Ziele + Box)
+#         ssh  nur für Port 2222 der Box; ohne Masquerade -> auch die Box kommt nicht ins Internet/LAN
+name: lab
+
+x-base: &base
+  restart: "no"                       # nach Reboot bleibt das Lab aus
+  security_opt: ["no-new-privileges:true"]
+  networks: [lab]
+  logging:
+    driver: json-file
+    options: { max-size: "5m", max-file: "2" }
+
+services:
+  juice-shop:
+    <<: *base
+    image: bkimminich/juice-shop:v20.4.0          # amd64 + arm64
+    container_name: lab-juice-shop
+    mem_limit: 640m
+    memswap_limit: 640m
+
+  dvwa:
+    <<: *base
+    image: ghcr.io/digininja/dvwa@sha256:61167ec23fbf861f7d96a7beb4be3612d043d48dbc6b239d4f90d7e8cdff8115   # latest 26.11.2026, amd64 + arm64
+    container_name: lab-dvwa
+    depends_on: [dvwa-db]
+    environment:
+      - DB_SERVER=dvwa-db
+      - DB_PASSWORD=${LAB_DVWA_DB_PASSWORD:?fehlt – dc.sh benutzen}
+    mem_limit: 256m
+    memswap_limit: 256m
+
+  dvwa-db:
+    <<: *base
+    image: mariadb:11.4                            # amd64 + arm64
+    container_name: lab-dvwa-db
+    command: ["--innodb-buffer-pool-size=32M", "--performance-schema=OFF"]
+    environment:
+      - MARIADB_DATABASE=dvwa
+      - MARIADB_USER=dvwa
+      - MARIADB_PASSWORD=${LAB_DVWA_DB_PASSWORD:?fehlt – dc.sh benutzen}
+      - MARIADB_RANDOM_ROOT_PASSWORD=1
+    volumes:
+      - dvwa-db:/var/lib/mysql
+    mem_limit: 256m
+    memswap_limit: 256m
+
+  box:
+    <<: *base
+    build: ./box
+    image: lab-box:local
+    pull_policy: never
+    container_name: lab-box
+    hostname: lab-box
+    networks: [lab, ssh]
+    ports:
+      - "${LAB_BIND:?LAB_BIND/PI_BASE_TS_IP fehlt – dc.sh benutzen}:2222:22"   # NUR Tailscale-IP
+    volumes:                                       # keine Host-Mounts, kein Docker-Socket
+      - work:/root/work                            # Arbeitsordner
+      - ssh:/srv/ssh                               # authorized_keys + Host-Schlüssel (bleibt bei Rebuild)
+    mem_limit: 256m
+    memswap_limit: 256m
+
+networks:
+  lab:
+    internal: true
+  ssh:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+
+volumes:
+  work:
+  ssh:
+  dvwa-db:

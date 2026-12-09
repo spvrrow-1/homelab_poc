@@ -1,0 +1,20 @@
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports: ["3001:3001"]
+    volumes:
+      - ./kuma:/app/data
+    environment:
+      - TZ=Europe/Berlin
+  adguard:
+    # DNS NUR für die eigenen Tailscale-Geräte: im Einrichtungsassistenten DNS + Oberfläche an die
+    # Tailscale-IP von pi-base binden (PI_BASE_TS_IP), nicht an 0.0.0.0.
+    image: adguard/adguardhome:latest
+    container_name: adguard
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./adguard/work:/opt/adguardhome/work
+      - ./adguard/conf:/opt/adguardhome/conf
