@@ -25,25 +25,22 @@ Python standard library and Bash only, plus Docker Compose for AdGuard Home, Upt
 flowchart TB
   user["Phone / laptop"] -->|Tailscale| base
   subgraph base["pi-base"]
-    S1["Sentinel<br/>honeypot ports"]
-    R["CVE radar<br/>weekly report"]
-    B["Admin bot<br/>security bot"]
-    L["Practice lab<br/>Juice Shop, DVWA"]
-    D["AdGuard, Uptime Kuma<br/>backup target"]
+    S1["Sentinel"]
+    R["CVE radar"]
+    B["Admin bot"]
+    L["Practice lab"]
+    D["AdGuard"]
+    K["Uptime Kuma"]
   end
   subgraph svc["pi-services"]
-    S2["Sentinel<br/>host checks"]
-    A["agent.sh<br/>forced command"]
+    S2["Sentinel"]
+    A["agent.sh"]
   end
-  base -->|"SSH, forced command"| svc
-  git[("Git repo")] -->|"pull every 5 min"| base
-  git -->|"pull every 5 min"| svc
-  base -.->|"status branch"| git
-  svc -.->|"status branch"| git
-  S1 --> tg["Telegram"]
-  S2 --> tg
-  R --> tg
-  B <--> tg
+  base -->|SSH| svc
+  git[("Git repo")] -->|pull| base
+  git -->|pull| svc
+  base --> tg["Telegram"]
+  svc --> tg
 ```
 
 | Folder | Content |
