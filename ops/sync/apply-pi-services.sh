@@ -27,4 +27,5 @@ bash ~/homelab/ops/backup/install-pi-services.sh || echo "backup-staging FEHLER"
 bash ~/homelab/security/sentinel/install.sh || echo "sentinel FEHLER"
 # Sicherheitsbericht: Trivy-Scan So 16:30, pi-base holt das Ergebnis über agent.sh secscan
 bash ~/homelab/security/report/install.sh || echo "secreport FEHLER"
+bash ~/homelab/ops/healthcheck/install.sh || echo "healthcheck FEHLER"
 echo ok

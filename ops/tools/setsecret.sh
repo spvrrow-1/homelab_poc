@@ -6,6 +6,7 @@
 #   bash ~/homelab/ops/tools/setsecret.sh bot <name> -> TOKEN in ~/.config/homelab/bot-<name>.env (admin, security)
 #   bash ~/homelab/ops/tools/setsecret.sh tailscale -> OAuth-Client (nur lesend) für Sentinel in ~/.config/homelab/tailscale.env
 #   bash ~/homelab/ops/tools/setsecret.sh adguard  -> AdGuard-Login für Sentinel in ~/.config/homelab/adguard.env
+#   bash ~/homelab/ops/tools/setsecret.sh b2|restic|hc -> Offsite-Backup und Totmannschalter (ops/tools/setsecret-offsite.sh)
 set -uo pipefail
 cq() { printf %s "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'; }   # Wert für curl -K "..." escapen
 if [ "${1:-}" = tailscale ]; then
@@ -63,11 +64,13 @@ if [ "${1:-}" = adguard ]; then
   echo "Kontrolle: python3 ~/homelab/security/sentinel/sentinel.py status"
   exit 0
 fi
+# Offsite-Backup (B2, restic) und Totmannschalter (healthchecks.io): eigene Datei, gleiche Regeln
+case "${1:-}" in b2|restic|hc|hc-*) exec bash "$(dirname "$0")/setsecret-offsite.sh" "$@";; esac
 case "${1:-}" in
   ai)  F=ai.env; K=ANTHROPIC_API_KEY; P="Anthropic-API-Key einfügen";;
   bot) [[ "${2:-}" =~ ^[a-z0-9]+$ ]] || { echo "Aufruf: setsecret.sh bot <name>  (admin|security)"; exit 1; }
        F=bot-$2.env; K=TOKEN; P="Token für Bot '$2' (von BotFather) einfügen";;
-  *) echo "Aufruf: setsecret.sh ai|bot <name>|tailscale|adguard"; exit 1;;
+  *) echo "Aufruf: setsecret.sh ai|bot <name>|tailscale|adguard|b2|restic|hc"; exit 1;;
 esac
 read -rsp "$P (wird nicht angezeigt), dann Enter: " V; echo
 V="$(echo -n "$V" | tr -d '[:space:]')"

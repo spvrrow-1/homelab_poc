@@ -3,11 +3,31 @@ services:
     image: louislam/uptime-kuma:2
     container_name: uptime-kuma
     restart: unless-stopped
-    ports: ["3001:3001"]
+    # kein veröffentlichter Port: Oberfläche nur über Tailscale via tsproxy (<PI_BASE_TS_IP>:3001)
     volumes:
       - ./kuma:/app/data
     environment:
       - TZ=Europe/Berlin
+  tsproxy:
+    # NUR dieser Container veröffentlicht Port 3001, und nur an der Tailscale-IP -> uptime-kuma:3001.
+    # Fehlt die IP beim Booten, startet nur der Proxy nicht, Kuma überwacht trotzdem;
+    # ops/tools/ipbind-ensure.sh (cron, jede Minute) startet ihn, sobald die IP da ist.
+    # PI_BASE_TS_IP steht in ~/pi-base/.env (schreibt ops/sync/apply-pi-base.sh aus homelab.env).
+    image: louislam/uptime-kuma:2   # nur wegen node, kein Kuma-Code
+    container_name: pi-base-tsproxy
+    restart: unless-stopped
+    entrypoint: ["node", "/tsproxy.js"]
+    environment:
+      - TSPROXY=3001=uptime-kuma:3001
+    ports: ["${PI_BASE_TS_IP:?PI_BASE_TS_IP fehlt in ~/pi-base/.env}:3001:3001"]
+    volumes:
+      - ${HOME}/homelab/ops/tools/tsproxy.js:/tsproxy.js:ro
+    healthcheck: { disable: true }
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 96m
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "2" }
   adguard:
     # DNS NUR für die eigenen Tailscale-Geräte: im Einrichtungsassistenten DNS + Oberfläche an die
     # Tailscale-IP von pi-base binden (PI_BASE_TS_IP), nicht an 0.0.0.0.

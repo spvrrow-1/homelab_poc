@@ -26,7 +26,7 @@ SUDO = re.compile(r"^\s*(?P<user>\S+) : (?P<rest>.*)$")
 SU = re.compile(r"(?P<failed>FAILED SU )?\(to (?P<to>\S+)\) (?P<frm>\S+) on (?P<tty>\S+)")
 LOGIN = re.compile(r"session opened for user (?P<user>[^\s(]+)")
 PRIV_GROUPS = {"root", "sudo", "adm", "docker", "disk", "shadow", "wheel", "staff", "lxd", "systemd-journal"}
-SUSPICIOUS = re.compile(r"(curl|wget)\b.*\|\s*(ba)?sh|/dev/tcp/|\bnc(at)?\s+-[a-z]*e|base64\s+(-d|--decode)|"
+SUSPICIOUS = re.compile(r"(curl|wget)\b.*\|\s*(\S*/)?(ba|da|z)?sh\b|/dev/tcp/|\bnc(at)?\s+-[a-z]*e|base64\s+(-d|--decode)|"
                         r"python3? -c|bash -i|mkfifo|socat\b", re.I)
 KEYTYPES = re.compile(r"^(ssh-(ed25519|rsa|dss)|ecdsa-sha2-\S+|sk-\S+@openssh\.com)$")
 

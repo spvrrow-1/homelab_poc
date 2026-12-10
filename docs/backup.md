@@ -88,12 +88,13 @@ docker compose start adguard
 
 ### pi-base komplett neu (neue SSD/SD)
 1. Raspberry Pi OS, Ordner `services/pi-base/` auf den Pi bringen und `sudo bash setup.sh` (Docker, Tailscale, /srv/backup).
-2. **Vor** dem ersten Sync den Job-Stand zurückspielen, sonst laufen alle Einmal-Jobs erneut:
+2. Ist die alte SSD defekt, den Stand aus B2 holen („Kopie außer Haus“ unten).
+3. **Vor** dem ersten Sync den Job-Stand zurückspielen, sonst laufen alle Einmal-Jobs erneut:
    `rsync -a $S/home/.homelab-state/ ~/.homelab-state/`
-3. Deploy-Key neu (unten), `HOMELAB_REPO_URL` in `~/.config/homelab/homelab.env`, dann
+4. Deploy-Key neu (unten), `HOMELAB_REPO_URL` in `~/.config/homelab/homelab.env`, dann
    `git clone "$HOMELAB_REPO_URL" ~/homelab && bash ~/homelab/ops/sync/install.sh`.
-4. Secrets, Dienstdaten, Kuma, AdGuard wie oben zurückspielen.
-5. Private Schlüssel neu erzeugen (unten) und die öffentlichen Teile eintragen.
+5. Secrets, Dienstdaten, Kuma, AdGuard wie oben zurückspielen.
+6. Private Schlüssel neu erzeugen (unten) und die öffentlichen Teile eintragen.
 
 ### pi-services: Daten zurückspielen
 Der Backup-Schlüssel von pi-base darf auf pi-services nur lesen. Darum von einem Gerät mit SSH auf beide Pis
@@ -116,6 +117,41 @@ python3 ~/homelab/ops/backup/bk.py rotate /srv/backup/pi-base --dry # was würde
 python3 ops/tools/minitest.py ops/backup/test_bk.py && bash ops/backup/test_run.sh   # Tests (im Repo)
 ```
 
-## Offen: Kopie außer Haus
-Alles liegt auf **einer** SSD an **einem** Ort (Defekt, Diebstahl, Wasser = alles weg). Idee, nicht umgesetzt:
-wöchentlich den neuesten Stand mit `restic` client-seitig verschlüsselt zu einem externen Ziel schieben.
+## Kopie außer Haus (restic → Backblaze B2)
+
+Alles unter `/srv/backup` liegt auf **einer** SSD an **einem** Ort. Darum geht einmal pro Woche der neueste Stand
+beider Hosts client-seitig verschlüsselt zu Backblaze B2 (S3-API). Das nächtliche Backup bleibt unverändert.
+
+Code: `ops/backup/offsite.sh`, `offsite-restore-test.sh`, `offsite.py` · cron: `ops/backup/offsite-install.sh`
+(von `ops/sync/apply-pi-base.sh`) · Secrets: `ops/tools/setsecret.sh b2|restic` · Log: `~/backup-data/offsite.log` ·
+Status: Zeile „Offsite: …“ im Status-Branch `status-pi-base`.
+
+| Wann | Was |
+|---|---|
+| So 04:15 | `offsite.sh`: wartet auf das nächtliche Backup, `restic backup` von `/srv/backup/pi-base/<Datum>` und `/srv/backup/pi-services/<Datum>`, `forget --keep-daily 7 --keep-weekly 8 --keep-monthly 12 --prune`, `check --read-data-subset=5%`, Telegram |
+| 1.1./1.4./1.7./1.10. 05:40 | `offsite-restore-test.sh`: neuesten Snapshot in ein Temp-Verzeichnis zurückspielen, je Stand MANIFEST, Größen, SQLite `integrity_check` (`bk.py verify`) und 20 Stichproben bitgleich mit dem lokalen Original, Telegram |
+
+- **Ohne Secrets passiert nichts:** fehlen `b2.env` oder `restic.env`, endet der Lauf und meldet das einmal.
+- **Schonend:** `nice 19`, `ionice` best-effort 7, `GOMAXPROCS=2`, Upload max. 1000 KiB/s, Download max. 2500 KiB/s.
+  Über 70 °C wartet der Lauf, über 80 °C hält er restic sauber an.
+- **Secrets:** Key, App-Key und Repo-Passwort gehen nur über die Umgebung an restic; jede restic-Ausgabe läuft durch
+  `offsite.py scrub`, bevor sie in Log oder Telegram landet.
+- `setsecret.sh b2` prüft den Key live bei B2 und speichert ihn nur, wenn er für **genau einen** Bucket gilt, lesen,
+  schreiben und löschen darf und der Bucket privat ist. Fehlt die Lifecycle-Regel „Keep only the last version“, warnt es.
+- `setsecret.sh restic` erzeugt auf Wunsch ein zufälliges Repo-Passwort. **Offline aufbewahren:** ohne Passwort sind
+  alle B2-Snapshots wertlos, und die Kopie in `restic.env` liegt auf genau der SSD, gegen deren Verlust das schützt.
+
+Wiederherstellen, wenn pi-base weg ist (beliebiger Linux-Rechner mit restic):
+```bash
+export AWS_ACCESS_KEY_ID=<keyID> AWS_SECRET_ACCESS_KEY=<applicationKey>
+export RESTIC_REPOSITORY=s3:https://s3.<region>.backblazeb2.com/<bucket>
+restic snapshots                      # fragt nach dem Repo-Passwort
+restic restore latest --target ~/restore
+```
+Unter `~/restore/srv/backup/<host>/<Datum>/` liegt dann ein normaler Stand, weiter wie oben unter „Restore“.
+
+```bash
+bash ~/homelab/ops/backup/offsite.sh --check      # Secrets da?, restic da?, welche Stände, Temperatur (ohne Netz)
+python3 ~/homelab/ops/backup/offsite.py status    # eine Zeile
+bash ops/backup/test_offsite.sh && python3 ops/tools/minitest.py ops/backup/test_offsite.py   # Tests (im Repo)
+```
