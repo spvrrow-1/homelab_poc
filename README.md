@@ -14,7 +14,7 @@ I run two Raspberry Pi 4 boxes at home and reach them from my phone and laptop. 
 - **Honeypot ports:** fake SSH, HTTP admin, RDP and VNC listeners on the Tailscale IP. Any connection is an alert.
 - **CVE radar:** twice a day it matches CISA KEV, BSI/CERT-Bund, NVD and GitHub advisories against the packages, kernel and Docker images on both Pis.
 - **Weekly security report:** open updates, listening ports, SSH config, Docker risks, file permissions and a Trivy scan (pinned version and SHA256).
-- **Hacking lab:** OWASP Juice Shop, DVWA and a Kali-based SSH jump box in an internal Docker network. It stops itself after 3 hours.
+- **Hacking lab:** OWASP Juice Shop, DVWA and a Kali-based SSH jump box in an internal Docker network, it'll stop itself after 3 hours of runtime.
 - **Remote admin:** a Telegram bot with `/status`, `/actions` (restart a service, logs, reboot, always with a confirm button) and `/live` (metrics refreshed every 10 s). Everything goes through one whitelisted script.
 - **Ops basics:** AdGuard Home as DNS for the tailnet only, Uptime Kuma, nightly hard-linked backups with SQLite integrity checks.
 
