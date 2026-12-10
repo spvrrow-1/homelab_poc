@@ -1,4 +1,4 @@
-<!-- TODO Luca: rewrite 2-3 sentences in your own words before publishing. Decide whether to mention AI coding assistance. -->
+<!-- TODO Luca: rewrite 2-3 sentences in your own words before publishing. -->
 # homelab
 
 Two Raspberry Pis that configure themselves from Git, reachable only over Tailscale, with intrusion alerts, a CVE radar and a throwaway hacking lab.
