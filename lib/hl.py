@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Gemeinsame Helfer für Homelab-Projekte (nur Standardbibliothek).
 
 Telegram-Gruppe mit Themen (Forum): Ausgaben landen per topic("<name>") im passenden Thema.

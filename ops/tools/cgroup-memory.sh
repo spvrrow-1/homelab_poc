@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # RAM-Limits für Docker aktivieren (Raspberry-Pi-Kernel hat die Memory-cgroup standardmäßig aus).
 #   sudo bash ~/homelab/ops/tools/cgroup-memory.sh   -> danach: sudo reboot
 # Hängt "cgroup_enable=memory cgroup_memory=1" an die (einzeilige) cmdline.txt an. Idempotent, mit Sicherung.

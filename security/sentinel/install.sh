@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Von ops/sync/apply-pi-base.sh und ops/sync/apply-pi-services.sh aufgerufen. Kein sudo nötig (Journal: Gruppe adm, steht auf beiden Pis).
 # Wächter jede Minute (flock); auf pi-base zusätzlich die Köder-Ports (Dauerprozess, cron startet neu).
 set -euo pipefail

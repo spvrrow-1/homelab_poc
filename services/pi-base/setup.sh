@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # pi-base: Infrastruktur-Pi (Backups, Monitoring, Tailscale).
 # Idempotent: läuft auf microSD und morgen nochmal auf der SSD -> gleicher Stand, kein Klonen nötig.
 set -euo pipefail

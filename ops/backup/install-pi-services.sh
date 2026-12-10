@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # pi-services: Staging für das Backup (03:15). pi-base holt ~/backup-staging um 03:30 nur lesend ab (rrsync -ro).
 # Von ops/sync/apply-pi-services.sh aufgerufen, kein sudo.
 set -euo pipefail

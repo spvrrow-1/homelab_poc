@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Köder-Ports (pi-base): lauscht NUR auf der Tailscale-IP an Ports, die niemand Legitimes nutzt.
 Jede Verbindung = Alarm (je Quelle max. 1× in 30 Min). Antwortet mit einem kurzen, unechten Banner und trennt.
 Ports < 1024 (SMB 445, Telnet 23) bräuchten root -> bewusst weggelassen. 2222 gehört dem Lab.

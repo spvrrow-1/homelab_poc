@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Secret auf diesem Pi speichern, ohne dass es im Repo/Chat landet. Werte werden geprüft, bevor sie gespeichert werden.
 #   bash ~/homelab/ops/tools/setsecret.sh ai        -> ANTHROPIC_API_KEY in ~/.config/homelab/ai.env (Radar + Wochenbericht)
 #   bash ~/homelab/ops/tools/setsecret.sh bot <name> -> TOKEN in ~/.config/homelab/bot-<name>.env (admin, security)

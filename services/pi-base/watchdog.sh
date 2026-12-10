@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Alle 5 Min (cron) auf pi-base: prüft, ob pi-services noch abgleicht (Status-Branch jünger als 3 h), und
 # meldet Temperatur/Drosselung von pi-base + pi-services. Meldungen: Admin-Bot ins Gruppen-Thema System
 # (Fallback Privatchat). Token/Chat-ID nur lokal in ~/.config/homelab/*.env (nie im Repo).

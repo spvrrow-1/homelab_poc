@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Claude-Zusammenfassung des Sicherheitsberichts mit eigenem Monatsbudget (2 $).
 
 Budget-Buchhaltung über book / month_cost / budget_left (SQLite). Kein Websuch-Tool.

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Security-Bot (Thema Security) + CVE-/Patch-Radar. Von ops/sync/apply-pi-base.sh aufgerufen, kein sudo.
 # Bot: cron jede Minute (flock), läuft nur mit ~/.config/homelab/bot-security.env.
 # Radar: 07:23 und 19:23 (sendet über den Security-Bot, ohne dessen Token über den Admin-Bot).

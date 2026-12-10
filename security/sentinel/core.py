@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Sentinel-Kern: SQLite, Konfig, Alarm mit Entprellung/Allowlist, Telegram, Knopf-Handling (nur Standardbibliothek).
 
 Datenbank: ~/sentinel-data/sentinel.db, Tabelle alerts(ts = Unix-Zeit, host, kind, sev, text, repeats …) –

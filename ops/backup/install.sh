@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # pi-base: cron für das nächtliche Backup (03:30). Von ops/sync/apply-pi-base.sh aufgerufen, kein sudo.
 set -euo pipefail
 mkdir -p ~/backup-data

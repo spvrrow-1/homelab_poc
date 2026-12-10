@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Lokaler Ende-zu-Ende-Test für run.sh (ohne Pi, ohne Docker, ohne Telegram): bash ops/backup/test_run.sh
 set -euo pipefail
 D=$(cd "$(dirname "$0")" && pwd)

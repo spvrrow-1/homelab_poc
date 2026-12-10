@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # pi-base: Admin-Bot per cron (jede Minute, flock) – läuft nur, wenn sein Token lokal liegt.
 set -euo pipefail
 mkdir -p ~/admin-data

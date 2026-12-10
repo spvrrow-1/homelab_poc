@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Whitelist-Ausführer für den Admin-Bot. Läuft lokal (pi-base) oder als SSH-Forced-Command (pi-services).
 #   status | metrics (JSON für /live) | logs <dienst> | restart <dienst> | reboot | poweroff
 #   secscan (Sicherheits-Rohdaten als JSON: System-Checks jetzt + letzter Trivy-Lauf; nur lesend)

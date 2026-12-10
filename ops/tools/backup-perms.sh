@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Einmalig auf pi-base mit sudo:  sudo bash ~/homelab/ops/tools/backup-perms.sh
 # /srv/backup gehört bisher root -> Pi-Nutzer, damit das nächtliche Backup ohne sudo läuft.
 # Übernimmt Teststände aus ~/backup-test (gleiche SSD, Hardlinks bleiben) und startet sofort einen Lauf.

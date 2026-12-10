@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 import os, sys, tempfile, unittest
 from pathlib import Path
 sys.path.insert(0, os.path.dirname(__file__))

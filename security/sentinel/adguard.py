@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """AdGuard-Wächter (pi-base, jede Minute, nur lesend über die API auf der Tailscale-IP).
 Meldung bei DNS-Anfragen an Malware-/Phishing-/C2-Domains (Safe Browsing oder Treffer aus einer Sicherheits-
 Blockliste) und bei neuen DNS-Clients, die kein bekanntes Tailscale-Gerät sind.

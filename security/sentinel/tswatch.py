@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Tailscale-Wächter (pi-base).
 Lokal (jede Minute, ohne Secret): `tailscale status --json` -> neue Geräte, Namen für IPs, PeerAPI-Ports.
 API (alle 5 Min, nur mit ~/.config/homelab/tailscale.env, OAuth-Client nur lesend): Geräte inkl. Key-Ablauf,

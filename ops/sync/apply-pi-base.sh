@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # pi-base: spielt den aktuellen Stand ein (von homelab-sync.sh nach jeder Änderung an main aufgerufen).
 set -euo pipefail
 mkdir -p ~/pi-base ~/.cache/homelab

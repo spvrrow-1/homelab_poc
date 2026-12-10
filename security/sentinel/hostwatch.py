@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Pi-Wächter (beide Pis, jede Minute): SSH-Logins/Fehlversuche, sudo/su, Konsolen-Login (Journal),
 neue Nutzer/Gruppen (/etc/passwd, /etc/group), authorized_keys, kritische Dateien, crontab,
 neue lauschende Ports, neue/privilegierte Docker-Container. Kein sudo nötig (Journal: Gruppe adm/systemd-journal)."""

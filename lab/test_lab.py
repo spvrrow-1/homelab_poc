@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Tests fürs Übungs-Lab (labctl.py) und die Anbindung im Admin-Bot.
 python3 -m unittest discover -s lab   bzw.   python3 ops/tools/minitest.py lab/test_lab.py"""
 import json, sys, tempfile, unittest

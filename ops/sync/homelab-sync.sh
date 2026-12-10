@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Läuft alle 5 Min per cron auf jedem Pi.
 # 1) holt das Repo (main, URL aus ~/.config/homelab/homelab.env), 2) spielt Änderungen für diesen Host ein,
 # 3) führt neue Einmal-Jobs aus jobs/<host>/ aus, 4) schreibt Status auf Branch status-<host>.

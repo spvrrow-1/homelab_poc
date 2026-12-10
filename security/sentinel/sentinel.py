@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Sentinel – Mini-SIEM für zwei Raspberry Pis. Alarme sofort ins Telegram-Thema security (Fallback System).
 
   sentinel.py run [--dry]        alle Prüfungen (cron jede Minute); --dry: nichts senden, nur Basis anlegen

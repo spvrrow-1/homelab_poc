@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Startet einen Bot nur neu, wenn sich sein Code geändert hat (sonst würde jeder Merge alle Bots
 # ~1 Min lahmlegen -> Telegram-Buttons „drehen“ ohne Reaktion).
 #   restart-if-changed.sh <name> <pkill-muster> <datei>...

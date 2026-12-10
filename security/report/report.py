@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Wöchentlicher Sicherheitsbericht für pi-base + pi-services (läuft auf pi-base, kein sudo).
 
   python3 report.py weekly              Bericht ins Thema „security“ (cron So 18:00)

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Kurze Systemmeldung an den Besitzer, z. B. „🔄 pi-base: Update (~1 Min)“.
 #   notify.sh "<text>"
 # Absender: Admin-Bot (~/.config/homelab/bot-admin.env), Ziel: Thema System der Homelab-Gruppe

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # pi-services: spielt den aktuellen Stand ein (von homelab-sync.sh nach jeder Änderung an main aufgerufen).
 # Auf diesem Pi laufen in der privaten Version eigene App-Container; hier nur die Homelab-Teile.
 set -euo pipefail

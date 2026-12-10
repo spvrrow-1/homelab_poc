@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Übungs-Lab einrichten (läuft bei jedem Apply, idempotent). Startet das Lab NICHT.
 #  - cron alle 5 Min: labctl.py autostop (Continue-Code sichern, Stopp 3 h nach Start)
 #  - Box-Image bauen, wenn sich lab/box/ geändert hat oder es fehlt

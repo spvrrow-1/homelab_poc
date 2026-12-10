@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Nächtliches Backup – Hilfsfunktionen (nur Standardbibliothek).
 
   bk.py stage <host> <staging-dir>   konsistente Kopie der Quellen dieses Hosts ins Staging

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Sicherheits-Sammler für einen Pi (nur Standardbibliothek, kein sudo).
 
   python3 scan.py quick   System-Checks jetzt + letzter Trivy-Stand -> JSON auf stdout

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 import sqlite3, time, unittest, urllib.error
 
 import ai

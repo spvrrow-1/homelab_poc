@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Tests: python3 -m unittest discover -s sentinel   (nur Standardbibliothek)"""
 import asyncio
 import base64

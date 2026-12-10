@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Einmal pro Pi: erlaubt dem Admin-Bot NUR Neustart/Herunterfahren ohne Passwort.
 #   sudo bash ~/homelab/ops/tools/power-sudoers.sh
 set -euo pipefail

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Public Key für die Lab-Box eintragen (Handy-SSH-Client, Laptop). Auf pi-base:
 #   bash ~/homelab/ops/tools/lab-addkey.sh          Key einfügen (eine Zeile), prüfen, eintragen
 #   bash ~/homelab/ops/tools/lab-addkey.sh --list   eingetragene Schlüssel (Fingerprints)

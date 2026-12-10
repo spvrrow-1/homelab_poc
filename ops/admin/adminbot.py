@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Admin-Bot – Homelab-Steuerung vom Handy (läuft auf pi-base). Antwortet NUR dem Besitzer (Privatchat + Gruppe, Thema System).
 
   /delete   Chat aufräumen (nur Bot oder alles). Kurzformen siehe /hilfe

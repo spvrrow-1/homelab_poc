@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # docker compose fürs Lab:  bash ~/homelab/lab/dc.sh ps | logs -f juice-shop | build box
 # Legt beim ersten Aufruf das DVWA-DB-Passwort (zufällig, nur lokal) in ~/.config/homelab/lab.env an.
 set -uo pipefail

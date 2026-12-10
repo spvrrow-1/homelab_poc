@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Mini-Testlauf ohne pytest (Pis haben kein pytest): python3 ops/tools/minitest.py <test_datei.py>...
 Führt test_*-Funktionen aus (Fixtures monkeypatch: setattr/setenv/delenv, tmp_path) und unittest.TestCase-Klassen."""
 import importlib.util, inspect, os, sys, tempfile, traceback, unittest

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Übungs-Lab auf pi-base (Juice Shop, DVWA, Zugangsbox) – gesamte Logik für Telegram und cron.
 
 Bots binden nur an (Security-Bot; Admin-Bot nur ohne Security-Bot-Token):

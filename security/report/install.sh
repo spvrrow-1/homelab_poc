@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Sicherheitsbericht einrichten (pi-base + pi-services). Von ops/sync/apply-<host>.sh aufgerufen, kein sudo.
 # - Trivy (arm64, fest gepinnte Version + SHA256) nach ~/secreport-data/bin, DB-Cache auf der SSD
 # - cron: Trivy-Scan sonntags (pi-services 16:30, pi-base 16:45), Bericht nur auf pi-base So 18:00

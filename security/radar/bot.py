@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Security-Bot (pi-base) – Thema „🛡 Security“ der Homelab-Gruppe. Token: ~/.config/homelab/bot-security.env
 (bash ~/homelab/ops/tools/setsecret.sh bot security). Einziger getUpdates-Konsument dieses Tokens; cron+flock startet ihn.
 

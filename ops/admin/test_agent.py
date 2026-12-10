@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 import os, subprocess
 from pathlib import Path
 A = str(Path(__file__).parent / "agent.sh")

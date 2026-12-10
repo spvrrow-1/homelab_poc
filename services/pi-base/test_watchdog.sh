@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Lokaler Test des Temperatur-Alarms im Watchdog (falsches HOME, falsches vcgencmd, Sendungen in Datei).
 set -uo pipefail
 D=$(cd "$(dirname "$0")" && pwd); T=$(mktemp -d); trap 'rm -rf "$T"' EXIT

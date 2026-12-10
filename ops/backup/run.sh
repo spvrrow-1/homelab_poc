@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Nächtliches Backup auf pi-base (cron 03:30, flock). Kein sudo nötig, Container laufen weiter.
 #  1) pi-base: Staging (bk.py stage pi-base, SQLite über Backup-API) -> Stand /srv/backup/pi-base/<Datum>/
 #  2) pi-services: holt dessen Staging (dort 03:15 erzeugt) per rsync/SSH, nur lesend (rrsync -ro)

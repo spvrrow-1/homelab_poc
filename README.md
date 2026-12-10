@@ -82,3 +82,7 @@ On real Pis: name them `pi-base` and `pi-services` (the sync picks scripts by ho
 ## Status
 
 Proof of concept, extracted from my private setup. Hostnames, IPs and chat IDs are placeholders. Left out compared to the internal version: the app containers on the second Pi and several personal bots. About 260 unit tests pass. Next I would bind Uptime Kuma to the Tailscale IP, pin the Kali base image by digest and add an encrypted off-site copy of the backups.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

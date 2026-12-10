@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Test: zweiter Aufruf ohne Änderung darf nicht neu starten.
 set -e
 export HOME=$(mktemp -d); mkdir -p $HOME/homelab/lib; touch $HOME/homelab/lib/hl.py

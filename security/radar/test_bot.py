@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 import os, sqlite3, sys, tempfile, time, unittest
 from pathlib import Path
 from unittest import mock

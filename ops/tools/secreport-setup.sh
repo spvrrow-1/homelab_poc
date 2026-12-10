@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Einmal je Pi mit sudo (für den Sicherheitsbericht):   sudo bash ~/homelab/ops/tools/secreport-setup.sh
 #  1) der Pi-Nutzer darf das System-Journal lesen (SSH-Logins/Fehlversuche) -> Gruppe systemd-journal
 #  2) Paketlisten täglich auffrischen (nur Listen, installiert NICHTS automatisch)

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Einheitliche Telegram-Befehle für alle Homelab-Bots (nur Standardbibliothek).
 
 Jeder Bot beschreibt seine Befehle als Liste (name, kurz, beschreibung). Daraus entstehen:

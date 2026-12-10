@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 # Host-Schlüssel einmalig im Volume erzeugen (bleibt bei Rebuild gleich -> keine Warnung in Termius).
 set -eu
 S=/srv/ssh

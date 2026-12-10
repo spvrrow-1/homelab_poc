@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """CVE-/Patch-Radar (pi-base, 2× täglich) – nur Standardbibliothek.
 
   python3 radar.py run            Feeds holen, Inventar bauen, abgleichen, neue Treffer ins Thema security (cron)

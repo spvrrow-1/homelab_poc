@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 import json, os, sqlite3, tempfile, time, unittest
 from pathlib import Path
 
