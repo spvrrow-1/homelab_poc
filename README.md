@@ -1,4 +1,3 @@
-<!-- TODO Luca: rewrite 2-3 sentences in your own words before publishing. -->
 # homelab
 
 Two Raspberry Pis that configure themselves from Git, reachable only over Tailscale, with intrusion alerts, a CVE radar and a throwaway hacking lab.
@@ -23,28 +22,28 @@ I run two Raspberry Pi 4 boxes at home and reach them from my phone and laptop. 
 Python standard library and Bash only, plus Docker Compose for AdGuard Home, Uptime Kuma and the lab. State lives in SQLite. `pi-base` runs the services, the bots and the backup target. `pi-services` runs the same host checks and is reached by `pi-base` only through SSH keys with a forced command.
 
 ```mermaid
-flowchart LR
-  phone[Phone and laptop] -->|Tailscale| base
-  subgraph base[pi-base]
-    S1[Sentinel + honeypot ports]
-    R[CVE radar + weekly report]
-    B[Admin bot + security bot]
-    L[Lab: Juice Shop, DVWA, jump box]
-    D[AdGuard Home, Uptime Kuma, backup target]
+flowchart TB
+  user["Phone / laptop"] -->|Tailscale| base
+  subgraph base["pi-base"]
+    S1["Sentinel<br/>honeypot ports"]
+    R["CVE radar<br/>weekly report"]
+    B["Admin bot<br/>security bot"]
+    L["Practice lab<br/>Juice Shop, DVWA"]
+    D["AdGuard, Uptime Kuma<br/>backup target"]
   end
-  subgraph svc[pi-services]
-    S2[Sentinel host checks]
-    A[agent.sh as forced command]
+  subgraph svc["pi-services"]
+    S2["Sentinel<br/>host checks"]
+    A["agent.sh<br/>forced command"]
   end
-  base -->|SSH forced command, rrsync read-only| svc
-  git[(Git repo)] -->|pull main every 5 min| base
-  git -->|pull main every 5 min| svc
-  base -->|push status branch| git
-  svc -->|push status branch| git
-  S1 -->|alerts| tg[Telegram: Security and System topics]
-  S2 -->|alerts| tg
-  R -->|hits| tg
-  B <-->|commands| tg
+  base -->|"SSH, forced command"| svc
+  git[("Git repo")] -->|"pull every 5 min"| base
+  git -->|"pull every 5 min"| svc
+  base -.->|"status branch"| git
+  svc -.->|"status branch"| git
+  S1 --> tg["Telegram"]
+  S2 --> tg
+  R --> tg
+  B <--> tg
 ```
 
 | Folder | Content |
